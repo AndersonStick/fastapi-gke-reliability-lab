@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: multicloud-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: multicloud
+  template:
+    metadata:
+      labels:
+        app: multicloud
+    spec:
+      containers:
+      - name: app
+        image: abarrerat/multicloud-app:latest
+        ports:
+        - containerPort: 8000
